@@ -1,46 +1,37 @@
 class Solution {
-    public boolean canFinish(int numCourses, int[][] prerequisites) {
-        ArrayList<ArrayList<Integer>> adjList = convertToAdjList(numCourses, prerequisites);
-        boolean vis[] = new boolean[numCourses];
-        boolean[] pathVisited = new boolean[numCourses];
+    public boolean isCycleDFS(int src, boolean[] vis, boolean[] recPath, int[][] edges) {
+        vis[src] = true;
+        recPath[src] = true;
 
-        for(int i = 0;i < numCourses;i++){
-            if(!vis[i]){
-                if(dfs(i, adjList, vis, pathVisited))
-                    return false;
-            }
-        }
-        return true;
-    }
-    public ArrayList<ArrayList<Integer>> convertToAdjList(int V, int[][] edges){
-        ArrayList<ArrayList<Integer>> adjList = new ArrayList<>();
-        for(int i = 0; i < V; i++){
-            adjList.add(new ArrayList<>());
-        }
+        for(int i = 0;i<edges.length;i++){
+            int v = edges[i][0];
+            int u = edges[i][1];
 
-        for(int[] edge : edges){
-            int u = edge[0];
-            int v = edge[1];
-            adjList.get(v).add(u);
-        }
-        return adjList;
-    }
-
-    public boolean dfs(int i, ArrayList<ArrayList<Integer>> adjList, boolean[] visited, boolean[] pathVisited){
-        visited[i] = true;
-        pathVisited[i] = true;
-        
-        for(int x : adjList.get(i)){
-            if(!visited[x]){
-                if(dfs(x, adjList, visited, pathVisited)){
+            if(u == src){
+                if(!vis[v]){
+                    if(isCycleDFS(v, vis, recPath, edges))
+                        return true;
+                }
+                else if(recPath[v]){
                     return true;
                 }
             }
-            else if(pathVisited[x]){
-                return true;
+        }
+        recPath[src] = false;
+        return false;
+    }
+    public boolean canFinish(int n, int[][] edges) {
+        boolean[] vis = new boolean[n];
+        boolean[] recPath = new boolean[n];
+
+        for (int i = 0; i < n; i++) {
+
+            if (!vis[i]) {
+                if (isCycleDFS(i, vis, recPath, edges)) {
+                    return false;
+                }
             }
         }
-        pathVisited[i] = false;
-        return false;
+        return true;
     }
 }
