@@ -191,6 +191,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0508-most-frequent-subtree-sum](https://github.com/sejalkutriyar/Leetcode/tree/master/0508-most-frequent-subtree-sum) |
 | [0543-diameter-of-binary-tree](https://github.com/sejalkutriyar/Leetcode/tree/master/0543-diameter-of-binary-tree) |
 | [0547-number-of-provinces](https://github.com/sejalkutriyar/Leetcode/tree/master/0547-number-of-provinces) |
+| [0684-redundant-connection](https://github.com/sejalkutriyar/Leetcode/tree/master/0684-redundant-connection) |
 | [0695-max-area-of-island](https://github.com/sejalkutriyar/Leetcode/tree/master/0695-max-area-of-island) |
 | [0733-flood-fill](https://github.com/sejalkutriyar/Leetcode/tree/master/0733-flood-fill) |
 | [1254-number-of-closed-islands](https://github.com/sejalkutriyar/Leetcode/tree/master/1254-number-of-closed-islands) |
@@ -674,6 +675,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0226-invert-binary-tree](https://github.com/sejalkutriyar/Leetcode/tree/master/0226-invert-binary-tree) |
 | [0301-remove-invalid-parentheses](https://github.com/sejalkutriyar/Leetcode/tree/master/0301-remove-invalid-parentheses) |
 | [0547-number-of-provinces](https://github.com/sejalkutriyar/Leetcode/tree/master/0547-number-of-provinces) |
+| [0684-redundant-connection](https://github.com/sejalkutriyar/Leetcode/tree/master/0684-redundant-connection) |
 | [0695-max-area-of-island](https://github.com/sejalkutriyar/Leetcode/tree/master/0695-max-area-of-island) |
 | [0733-flood-fill](https://github.com/sejalkutriyar/Leetcode/tree/master/0733-flood-fill) |
 | [0752-open-the-lock](https://github.com/sejalkutriyar/Leetcode/tree/master/0752-open-the-lock) |
@@ -793,6 +795,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0130-surrounded-regions](https://github.com/sejalkutriyar/Leetcode/tree/master/0130-surrounded-regions) |
 | [0200-number-of-islands](https://github.com/sejalkutriyar/Leetcode/tree/master/0200-number-of-islands) |
 | [0547-number-of-provinces](https://github.com/sejalkutriyar/Leetcode/tree/master/0547-number-of-provinces) |
+| [0684-redundant-connection](https://github.com/sejalkutriyar/Leetcode/tree/master/0684-redundant-connection) |
 | [0695-max-area-of-island](https://github.com/sejalkutriyar/Leetcode/tree/master/0695-max-area-of-island) |
 | [1254-number-of-closed-islands](https://github.com/sejalkutriyar/Leetcode/tree/master/1254-number-of-closed-islands) |
 | [1569-number-of-ways-to-reorder-array-to-get-same-bst](https://github.com/sejalkutriyar/Leetcode/tree/master/1569-number-of-ways-to-reorder-array-to-get-same-bst) |
@@ -810,6 +813,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0207-course-schedule](https://github.com/sejalkutriyar/Leetcode/tree/master/0207-course-schedule) |
 | [0547-number-of-provinces](https://github.com/sejalkutriyar/Leetcode/tree/master/0547-number-of-provinces) |
+| [0684-redundant-connection](https://github.com/sejalkutriyar/Leetcode/tree/master/0684-redundant-connection) |
 | [3970-shortest-path-with-at-most-k-consecutive-identical-characters](https://github.com/sejalkutriyar/Leetcode/tree/master/3970-shortest-path-with-at-most-k-consecutive-identical-characters) |
 ## Shortest Path
 |  |
