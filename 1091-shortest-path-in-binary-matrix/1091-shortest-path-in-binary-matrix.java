@@ -1,41 +1,60 @@
 class Solution {
+    int n, m, min;
+    int[][] dist;
+
     public int shortestPathBinaryMatrix(int[][] grid) {
-        int n = grid.length;
-        int m = grid[0].length;
-        if(grid[0][0] == 1 || grid[n-1][n-1] == 1) {
+        n = grid.length;
+        m = grid[0].length;
+        min = Integer.MAX_VALUE;
+
+        if(grid[0][0] == 1 || grid[n-1][m-1] == 1) {
             return -1;
         }
-        Queue<int[]> q = new LinkedList();
-        int[][] direc = {{-1, -1}, {-1, 0}, {-1, 1}, {0, -1}, {0, 1}, {1, -1}, {1, 0}, {1, 1}};
-        q.offer(new int[]{0, 0});
-        grid[0][0] = 1;
-        int steps = 1;
-        while(!q.isEmpty()) {
-            int size = q.size();
-            for(int i = 0; i < size; i++) {
-                int[] cell = q.poll();
-                int r = cell[0];
-                int c = cell[1];
-                if(r == n-1 && c == n-1) {
-                    return steps;
-                }
 
-                for(int[] dir : direc) {
+        dist = new int[n][m];
 
-                    int nr = r + dir[0];
-                    int nc = c + dir[1];
-
-                    if(nr >= 0 && nc >= 0 &&
-                       nr < n && nc < n &&
-                       grid[nr][nc] == 0) {
-
-                        q.offer(new int[]{nr, nc});
-                        grid[nr][nc] = 1;
-                    }
-                }
-            }
-            steps++;
+        for(int[] row : dist) {
+            Arrays.fill(row, Integer.MAX_VALUE);
         }
-        return -1;
+
+        findshortpath(grid, 0, 0, 1);
+
+        return min == Integer.MAX_VALUE ? -1 : min;
+    }
+
+    public void findshortpath(int[][] grid, int i, int j, int count) {
+
+        if(i < 0 || j < 0 || i >= n || j >= m
+                || grid[i][j] == 1) {
+            return;
+        }
+
+        if(count >= dist[i][j]) {
+            return;
+        }
+
+        // Chebyshev distance pruning
+        int remaining = Math.max(n-1-i, m-1-j);
+
+        if(count + remaining >= min) {
+            return;
+        }
+
+        dist[i][j] = count;
+
+        if(i == n-1 && j == m-1) {
+            min = count;
+            return;
+        }
+
+        // Prioritize directions towards destination
+        findshortpath(grid, i+1, j+1, count+1);
+        findshortpath(grid, i+1, j, count+1);
+        findshortpath(grid, i, j+1, count+1);
+        findshortpath(grid, i+1, j-1, count+1);
+        findshortpath(grid, i-1, j+1, count+1);
+        findshortpath(grid, i-1, j, count+1);
+        findshortpath(grid, i, j-1, count+1);
+        findshortpath(grid, i-1, j-1, count+1);
     }
 }
